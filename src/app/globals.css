@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --forest-green: #163D2A;
+  --forest-deep: #0F2B1D;
+  --leaf-green: #4F8B45;
+  --warm-cream: #F8F5EC;
+  --cream-soft: #F1ECE0;
+  --mango-yellow: #F5B942;
+  --fresh-orange: #E98532;
+  --pure-white: #FFFFFF;
+  --charcoal: #202720;
+  --muted-olive: #586358;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest: var(--forest-green);
+  --color-forest-deep: var(--forest-deep);
+  --color-leaf: var(--leaf-green);
+  --color-cream: var(--warm-cream);
+  --color-cream-soft: var(--cream-soft);
+  --color-mango: var(--mango-yellow);
+  --color-orange: var(--fresh-orange);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--muted-olive);
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--warm-cream);
+  color: var(--charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--warm-cream);
+  color: var(--charcoal);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom editorial selection */
+::selection {
+  background-color: #163D2A;
+  color: #F8F5EC;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1ECE0;
+}
+::-webkit-scrollbar-thumb {
+  background: #4F8B45;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #163D2A;
+}
+
+/* Hide horizontal scrollbar on filter pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
